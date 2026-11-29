@@ -45,7 +45,7 @@ def get_deadlines(today: datetime.date):
                 "🟢 THE 30-DAY WINDOW IS NOW OPEN (Dec 6, 2026 – Jan 5, 2027)! Open Grants.gov and "
                 "submit all 6 upgraded NIH SBIR Phase I grants ($1,841,232 total) from 3_NIH_SBIR_Federal_Grants."
             ),
-            "alert_days_before": [3, 1, 0],
+            "alert_days_before": [0],
             "daily_during_window": True,
         },
         {

@@ -23,7 +23,7 @@ DEADLINES = [
             "attach 21_Cover_Letter.pdf and 05_Budget_Justification.pdf from "
             "C:\\Users\\prime\\Desktop\\SD Gov Documents\\3_NIH_SBIR_Federal_Grants and click Sign & Submit on all 6 grants!"
         ),
-        "alert_days_before": [3, 1, 0],
+        "alert_days_before": [0],
         "daily_during_window": True,
     },
     {
