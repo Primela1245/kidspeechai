@@ -37,11 +37,15 @@ def get_deadlines(today: datetime.date):
             "date": "2026-12-06",
             "end_date": "2027-01-05",
             "category": "FEDERAL GRANTS ($1.84M)",
-            "action": (
-                "Open Grants.gov (PA-27-100). The 30-day window (Dec 6, 2026 – Jan 5, 2027) is OPEN! "
-                "Submit all 6 upgraded NIH SBIR Phase I grants from 3_NIH_SBIR_Federal_Grants."
+            "action_before": (
+                "⏳ EARLY HEADS-UP ONLY — DO NOT SUBMIT YET! Wait until Sunday, Dec 6, 2026 when the official "
+                "30-day window (Dec 6, 2026 – Jan 5, 2027) opens so NIH eRA Commons does not reject for early submission."
             ),
-            "alert_days_before": [7, 3, 2, 1, 0],
+            "action": (
+                "🟢 THE 30-DAY WINDOW IS NOW OPEN (Dec 6, 2026 – Jan 5, 2027)! Open Grants.gov and "
+                "submit all 6 upgraded NIH SBIR Phase I grants ($1,841,232 total) from 3_NIH_SBIR_Federal_Grants."
+            ),
+            "alert_days_before": [3, 1, 0],
             "daily_during_window": True,
         },
         {
@@ -187,10 +191,11 @@ def run_watchdog(force_summary: bool = False):
         else:
             status_badge = f"⚠️ <b>Follow-up Window</b> ({d['date']})"
 
+        action_text = d.get("action_before", d["action"]) if days_until > 0 else d["action"]
         upcoming_lines.append(
             f"• <b>{d['title']}</b>\n"
             f"  └ {status_badge}\n"
-            f"  └ <i>Action:</i> {d['action']}"
+            f"  └ <i>Action:</i> {action_text}"
         )
 
         should_trigger = False
@@ -205,7 +210,7 @@ def run_watchdog(force_summary: bool = False):
                 f"🚨 <b>{d['category']} ALERT:</b>\n"
                 f"<b>{d['title']}</b>\n"
                 f"📅 <b>Deadline:</b> {d['date']} (<b>{max(days_until, 0)} days</b>)\n"
-                f"✅ <b>What To Do:</b> {d['action']}"
+                f"✅ <b>What To Do:</b> {action_text}"
             )
             state[alert_key] = True
 

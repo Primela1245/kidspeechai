@@ -13,12 +13,17 @@ DEADLINES = [
         "title": "🚀 NIH SBIR $1,841,232 (6 Grants) 30-Day Submission Window",
         "date": "2026-12-06",
         "end_date": "2027-01-05",
+        "action_before": (
+            "⏳ EARLY HEADS-UP ONLY — DO NOT SUBMIT YET! (NIH eRA Commons rejects submissions made more than "
+            "30 days before Jan 5, 2027). Wait until Sunday, Dec 6, 2026 when the official 30-day window opens, "
+            "then open Antigravity & Grants.gov to submit all 6 upgraded grants ($1,841,232 total)!"
+        ),
         "action": (
-            "Open Antigravity & Grants.gov (PA-27-100). The official 30-day window (Dec 6, 2026 – Jan 5, 2027) "
-            "is OPEN! Attach 21_Cover_Letter.pdf and 05_Budget_Justification.pdf from "
+            "🟢 THE 30-DAY WINDOW IS NOW OFFICIALLY OPEN (Dec 6, 2026 – Jan 5, 2027)! Open Antigravity & Grants.gov, "
+            "attach 21_Cover_Letter.pdf and 05_Budget_Justification.pdf from "
             "C:\\Users\\prime\\Desktop\\SD Gov Documents\\3_NIH_SBIR_Federal_Grants and click Sign & Submit on all 6 grants!"
         ),
-        "alert_days_before": [7, 3, 1, 0],
+        "alert_days_before": [3, 1, 0],
         "daily_during_window": True,
     },
     {
@@ -188,10 +193,11 @@ def run_watchdog(force_summary=False):
                 if days_until > 0
                 else f"OPEN NOW — Closes {d['end_date']} ({days_until_end} days left)"
             )
+            action_str = d.get("action_before", d["action"]) if days_until > 0 else d["action"]
             lines.append(
                 f"\n<b>{d['title']}</b>\n"
                 f"📅 <b>Window:</b> {when_str}\n"
-                f"👉 <b>Action:</b> {d['action']}"
+                f"👉 <b>Action:</b> {action_str}"
             )
         send_telegram("\n".join(lines))
         print(f"Sent {len(triggered_alerts)} important reminder(s) to @AiKidBlogBot.")
