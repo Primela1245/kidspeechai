@@ -6,13 +6,47 @@ const files = fs.readdirSync(blogDir).filter(f => f.endsWith('.html') && f !== '
 
 const posts = [];
 
+function parseIsoDurationToSeconds(iso) {
+  if (!iso) return null;
+  const m = String(iso).match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i);
+  if (!m) return null;
+  return (parseInt(m[1] || '0', 10) * 3600) + (parseInt(m[2] || '0', 10) * 60) + parseInt(m[3] || '0', 10);
+}
+
+function extractVideoObject(html) {
+  const scripts = html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  for (const s of scripts) {
+    try {
+      const parsed = JSON.parse(s[1].trim());
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      for (const item of items) {
+        if (item && item['@type'] === 'VideoObject') {
+          const thumb = Array.isArray(item.thumbnailUrl) ? item.thumbnailUrl[0] : item.thumbnailUrl;
+          return {
+            title: item.name || '',
+            description: item.description || '',
+            thumbnailUrl: thumb || '',
+            contentUrl: item.contentUrl || '',
+            embedUrl: item.embedUrl || '',
+            uploadDate: item.uploadDate || '',
+            durationSeconds: parseIsoDurationToSeconds(item.duration)
+          };
+        }
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
 for (const file of files) {
   const match = file.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.html$/);
   if (!match) continue;
   const content = fs.readFileSync(path.join(blogDir, file), 'utf8');
   const titleMatch = content.match(/<h1 class="post-title">([\s\S]*?)<\/h1>/);
   const descMatch = content.match(/<meta name="description" content="([^"]*)"/);
-  const heroMatch = content.match(/<div class="post-hero (bg-[a-z]+)"><div class="post-hero-emoji">([\s\S]*?)<\/div><\/div>/);
+  const heroMatch = content.match(/<div class="post-hero (bg-[a-z]+)"><div class="post-hero-emoji">([\s\S]*?)<\/div><\/div>/)
+    || content.match(/data-hero-bg="(bg-[a-z]+)"[^>]*data-hero-emoji="([^"]+)"/);
+  const video = extractVideoObject(content);
 
   posts.push({
     date: match[1],
@@ -21,7 +55,8 @@ for (const file of files) {
     title: titleMatch ? titleMatch[1].trim() : match[2].replace(/-/g, ' '),
     description: descMatch ? descMatch[1].trim() : '',
     bg: heroMatch ? heroMatch[1] : 'bg-pink',
-    emoji: heroMatch ? heroMatch[2].trim() : '📚'
+    emoji: heroMatch ? heroMatch[2].trim() : '📚',
+    video
   });
 }
 
@@ -118,10 +153,10 @@ console.log(`✅ Injected 6-link internal SEO cross-linking mesh into ${crossLin
 const postsHtml = posts.map(p => `<a class="post-card" href="/blog/${p.filename}">
   <div class="post-hero ${p.bg}">${p.emoji}</div>
   <div class="post-body">
-    <div class="post-date">${formatDate(p.date)}</div>
+    <div class="post-date">${formatDate(p.date)}${p.video ? ' <span style="display:inline-block;background:#4338CA;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle">🎬 VIDEO</span>' : ''}</div>
     <div class="post-title">${p.title}</div>
     <p style="font-size:14px;color:var(--text-muted);margin-bottom:10px;line-height:1.5">${p.description}</p>
-    <span class="post-link">Read Parent Guide &rarr;</span>
+    <span class="post-link">${p.video ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} &rarr;</span>
   </div>
 </a>`).join('\n');
 
@@ -142,11 +177,11 @@ if (fs.existsSync(homeIndexPath)) {
   if (latestRegex.test(homeContent)) {
     const latestCards = posts.slice(0, 6).map(p => `      <a class="blog-card" href="/blog/${p.filename}">
         <div>
-          <div class="blog-card-emoji">${p.emoji}</div>
+          <div class="blog-card-emoji">${p.emoji}${p.video ? ' <span style="display:inline-block;background:#4338CA;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px">🎬 VIDEO</span>' : ''}</div>
           <h3>${p.title}</h3>
           <p>${p.description}</p>
         </div>
-        <span class="more">Read Parent Guide (${formatDate(p.date)}) &rarr;</span>
+        <span class="more">${p.video ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} (${formatDate(p.date)}) &rarr;</span>
       </a>`).join('\n');
     homeContent = homeContent.replace(latestRegex, `$1\n    <div class="blog-grid">\n${latestCards}\n    </div>\n    $2`);
     fs.writeFileSync(homeIndexPath, homeContent, 'utf8');
@@ -172,12 +207,36 @@ for (const page of corePages) {
   }
   sitemapXml += `  </url>\n`;
 }
+let videoPagesCount = 1; // Homepage hero video
 for (const post of posts) {
-  sitemapXml += `  <url>\n    <loc>${BASE_URL}/blog/${post.filename}</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+  sitemapXml += `  <url>\n    <loc>${BASE_URL}/blog/${post.filename}</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${post.video ? '0.9' : '0.8'}</priority>\n`;
+  if (post.video && post.video.thumbnailUrl && (post.video.contentUrl || post.video.embedUrl)) {
+    videoPagesCount++;
+    const pubDateIso = post.video.uploadDate && post.video.uploadDate.includes('T')
+      ? post.video.uploadDate
+      : `${post.date}T12:00:00+00:00`;
+    sitemapXml += `    <video:video>\n`;
+    sitemapXml += `      <video:thumbnail_loc>${escapeXml(post.video.thumbnailUrl)}</video:thumbnail_loc>\n`;
+    sitemapXml += `      <video:title>${escapeXml(post.video.title || post.title)}</video:title>\n`;
+    sitemapXml += `      <video:description>${escapeXml(post.video.description || post.description)}</video:description>\n`;
+    if (post.video.contentUrl) {
+      sitemapXml += `      <video:content_loc>${escapeXml(post.video.contentUrl)}</video:content_loc>\n`;
+    }
+    if (post.video.embedUrl) {
+      sitemapXml += `      <video:player_loc>${escapeXml(post.video.embedUrl)}</video:player_loc>\n`;
+    }
+    if (post.video.durationSeconds) {
+      sitemapXml += `      <video:duration>${post.video.durationSeconds}</video:duration>\n`;
+    }
+    sitemapXml += `      <video:publication_date>${escapeXml(pubDateIso)}</video:publication_date>\n`;
+    sitemapXml += `      <video:family_friendly>yes</video:family_friendly>\n`;
+    sitemapXml += `    </video:video>\n`;
+  }
+  sitemapXml += `  </url>\n`;
 }
 sitemapXml += '</urlset>\n';
 fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
-console.log(`✅ Generated sitemap.xml with ${corePages.length + posts.length} URLs + Video Sitemap metadata.`);
+console.log(`✅ Generated sitemap.xml with ${corePages.length + posts.length} URLs + ${videoPagesCount} Google Video Watch-Page entries.`);
 
 // Generate rss.xml so Google Search Console rss.xml sitemap succeeds with all blog posts
 const rssPath = path.join(__dirname, 'rss.xml');
