@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kidspeechai.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <video:video>
@@ -16,21 +16,87 @@
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/privacy.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/terms.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-02-toddler-understands-everything-but-wont-talk-pop-up-pov-video-guide.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_04_understands_everything_wont_talk.jpg</video:thumbnail_loc>
+      <video:title>Toddler Understands Everything But Won&apos;t Talk? Here&apos;s Why Pop-Up POV Works</video:title>
+      <video:description>When a toddler understands every single word you say yet refuses to speak aloud, eye-level First-Person POV toddler hand videos and automatic pop-up reminders bridge comprehension into real words.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_04_understands_everything_wont_talk.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/aSnNKrHs01U</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-02T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-02-stop-saying-say-it-to-your-toddler-zero-pressure-pop-up-speech-video-guide.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_05_stop_saying_say_it.jpg</video:thumbnail_loc>
+      <video:title>Stop Saying &apos;Say It!&apos; to Your Toddler — Try Zero-Pressure Pop-Up Speech Modeling</video:title>
+      <video:description>Pressuring a toddler with &apos;Say ball!&apos; often makes them freeze up. Watch how effortless pop-up eye-level speech clips model words naturally with zero pressure.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_05_stop_saying_say_it.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/wfMMRgd72vI</video:player_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-02T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-02-expectant-pause-speech-therapy-technique-5-second-rule-for-toddlers-and-late-talkers.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-02-do-vehicle-sounds-count-as-words-for-toddlers-vroom-beep-choo-choo-slp-checklist.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-02-29-and-30-month-old-speech-checklist-how-many-words-at-29-and-30-months-and-sentences.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-02-18-month-old-only-saying-5-words-pop-up-tablet-speech-routine-video-guide.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_03_18month_only_5_words.jpg</video:thumbnail_loc>
+      <video:title>18-Month-Old Only Saying 5 Words? Watch This Pop-Up Speech Routine</video:title>
+      <video:description>If your 18-month-old only says 5 words and shuts down boring flashcard apps, see how eye-level pop-up toddler POV videos work right over their favorite shows.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_03_18month_only_5_words.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/KDup9SQrLUw</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-02T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-01-how-to-teach-toddler-help-more-open-and-all-done-in-7-days-4-anti-tantrum-power-words.html</loc>
