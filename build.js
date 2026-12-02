@@ -140,10 +140,10 @@ ${cardsHtml}
         <a href="https://play.google.com/store/apps/details?id=com.kidspeechai.actionnarrator" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0B6BCB,#4338CA);color:#FFFFFF;font-family:Fredoka,sans-serif;font-size:14.5px;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(67,56,202,0.22)">📲 Try Kid Speech AI Free (7-Day Trial on Google Play) &rarr;</a>
         <a href="/blog/2026-10-17-first-100-words-for-toddlers-parent-checklist.html" style="display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#1E243B;border:2px solid #93C5FD;font-family:Fredoka,sans-serif;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none">✅ Free Interactive First 100 Words Tracker</a>
       </div>\n    </div>`;
-  html = html.replace(/(<div class="ai-quick-answer">[\s\S]*?<\/p>)\s*<\/div>/, `$1\n      ${qaCtaRow}`);
+  html = html.replace(/(<div class="ai-quick-answer">[\s\S]*?<\/p>)\s*<\/div>/, (_, g1) => `${g1}\n      ${qaCtaRow}`);
 
   if (html.includes('<footer')) {
-    html = html.replace('<footer', relatedSection + '<footer');
+    html = html.replace('<footer', () => relatedSection + '<footer');
     fs.writeFileSync(filePath, html, 'utf8');
     crossLinkedCount++;
   }
@@ -164,7 +164,7 @@ const blogIndexPath = path.join(blogDir, 'index.html');
 let blogIndexContent = fs.readFileSync(blogIndexPath, 'utf8');
 const replacementRegex = /(<div id="posts" class="posts">)[\s\S]*?(<\/div>\s*<\/div>\s*<footer>)/;
 if (replacementRegex.test(blogIndexContent)) {
-  const newContent = blogIndexContent.replace(replacementRegex, `$1\n${postsHtml}\n$2`);
+  const newContent = blogIndexContent.replace(replacementRegex, (_, g1, g2) => `${g1}\n${postsHtml}\n${g2}`);
   fs.writeFileSync(blogIndexPath, newContent, 'utf8');
   console.log('✅ Updated blog/index.html statically.');
 }
@@ -183,7 +183,7 @@ if (fs.existsSync(homeIndexPath)) {
         </div>
         <span class="more">${p.video ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} (${formatDate(p.date)}) &rarr;</span>
       </a>`).join('\n');
-    homeContent = homeContent.replace(latestRegex, `$1\n    <div class="blog-grid">\n${latestCards}\n    </div>\n    $2`);
+    homeContent = homeContent.replace(latestRegex, (_, g1, g2) => `${g1}\n    <div class="blog-grid">\n${latestCards}\n    </div>\n    ${g2}`);
     fs.writeFileSync(homeIndexPath, homeContent, 'utf8');
     console.log('✅ Updated Homepage (index.html) with the 6 newest daily Parent Guides.');
   }
