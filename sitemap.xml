@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kidspeechai.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <video:video>
@@ -16,21 +16,87 @@
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/privacy.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/terms.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-toddler-sings-whole-songs-but-wont-ask-for-milk-functional-speech-video-guide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_09_sings_songs_wont_ask_for_milk.jpg</video:thumbnail_loc>
+      <video:title>Toddler Sings Whole Songs But Won&apos;t Ask for Milk? Functional Speech Pop-Up Hack</video:title>
+      <video:description>Many toddlers memorize ABCs and songs but struggle with everyday request words. Watch how First-Person POV daily action clips and pop-ups unlock functional real-life words.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_09_sings_songs_wont_ask_for_milk.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/8W8v9t3Pdns</video:player_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-03T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-toddler-only-points-and-grunts-instead-of-talking-pop-up-video-guide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_07_points_and_grunts.jpg</video:thumbnail_loc>
+      <video:title>Toddler Only Points and Grunts Instead of Talking? Turn Gestures Into Words</video:title>
+      <video:description>When your toddler points and grunts for milk, snacks, and toys, watch how eye-level action verb clips and automatic pop-up reminders turn pointing into real spoken words.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_07_points_and_grunts.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/EFMPVgWtMgI</video:player_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-03T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-self-talk-vs-parallel-talk-for-toddlers-20-daily-scripts-for-late-talkers.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-end-guilty-screen-time-turn-toddlers-tablet-into-a-daily-speech-teacher-video-guide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_06_guilty_screen_time_fix.jpg</video:thumbnail_loc>
+      <video:title>End Guilty Screen Time! Turn Your Child&apos;s Tablet Into a Daily Speech Teacher</video:title>
+      <video:description>Need 15 minutes to cook dinner without guilt? Kid Speech AI pops a 10-second eye-level speech flashcard right over whatever cartoon or game is playing on the tablet.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_06_guilty_screen_time_fix.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/-cmEUTXPv8U</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-03T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-do-mama-dada-names-and-no-count-as-first-words-for-babies-and-toddlers-slp-checklist.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-12-month-old-speech-and-first-words-checklist-how-many-words-should-a-1-year-old-say.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-02-toddler-understands-everything-but-wont-talk-pop-up-pov-video-guide.html</loc>
