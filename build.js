@@ -47,6 +47,7 @@ for (const file of files) {
   const heroMatch = content.match(/<div class="post-hero (bg-[a-z]+)"><div class="post-hero-emoji">([\s\S]*?)<\/div><\/div>/)
     || content.match(/data-hero-bg="(bg-[a-z]+)"[^>]*data-hero-emoji="([^"]+)"/);
   const video = extractVideoObject(content);
+  const hasVideoCard = Boolean(video) || content.includes('id="watch-page-video"');
 
   posts.push({
     date: match[1],
@@ -56,7 +57,8 @@ for (const file of files) {
     description: descMatch ? descMatch[1].trim() : '',
     bg: heroMatch ? heroMatch[1] : 'bg-pink',
     emoji: heroMatch ? heroMatch[2].trim() : '📚',
-    video
+    video,
+    hasVideoCard
   });
 }
 
@@ -153,10 +155,10 @@ console.log(`✅ Injected 6-link internal SEO cross-linking mesh into ${crossLin
 const postsHtml = posts.map(p => `<a class="post-card" href="/blog/${p.filename}">
   <div class="post-hero ${p.bg}">${p.emoji}</div>
   <div class="post-body">
-    <div class="post-date">${formatDate(p.date)}${p.video ? ' <span style="display:inline-block;background:#4338CA;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle">🎬 VIDEO</span>' : ''}</div>
+    <div class="post-date">${formatDate(p.date)}${p.hasVideoCard ? ' <span style="display:inline-block;background:#4338CA;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle">🎬 VIDEO</span>' : ''}</div>
     <div class="post-title">${p.title}</div>
     <p style="font-size:14px;color:var(--text-muted);margin-bottom:10px;line-height:1.5">${p.description}</p>
-    <span class="post-link">${p.video ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} &rarr;</span>
+    <span class="post-link">${p.hasVideoCard ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} &rarr;</span>
   </div>
 </a>`).join('\n');
 
@@ -177,11 +179,11 @@ if (fs.existsSync(homeIndexPath)) {
   if (latestRegex.test(homeContent)) {
     const latestCards = posts.slice(0, 6).map(p => `      <a class="blog-card" href="/blog/${p.filename}">
         <div>
-          <div class="blog-card-emoji">${p.emoji}${p.video ? ' <span style="display:inline-block;background:#4338CA;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px">🎬 VIDEO</span>' : ''}</div>
+          <div class="blog-card-emoji">${p.emoji}${p.hasVideoCard ? ' <span style="display:inline-block;background:#4338CA;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px">🎬 VIDEO</span>' : ''}</div>
           <h3>${p.title}</h3>
           <p>${p.description}</p>
         </div>
-        <span class="more">${p.video ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} (${formatDate(p.date)}) &rarr;</span>
+        <span class="more">${p.hasVideoCard ? 'Watch Video &amp; Read Guide' : 'Read Parent Guide'} (${formatDate(p.date)}) &rarr;</span>
       </a>`).join('\n');
     homeContent = homeContent.replace(latestRegex, (_, g1, g2) => `${g1}\n    <div class="blog-grid">\n${latestCards}\n    </div>\n    ${g2}`);
     fs.writeFileSync(homeIndexPath, homeContent, 'utf8');
@@ -189,10 +191,107 @@ if (fs.existsSync(homeIndexPath)) {
   }
 }
 
-const sitemapPath = path.join(__dirname, 'sitemap.xml');
+// Generate Dedicated Pure Google Video Watch Pages (/watch/<id>.html) from videos/catalog.json
+// Fixes Google Search Console "Video isn't on a watch page" by giving every unique video 1 canonical <80-word Watch Page!
 const BASE_URL = 'https://kidspeechai.com';
+const watchDir = path.join(__dirname, 'watch');
+const catalogPath = path.join(__dirname, 'videos', 'catalog.json');
+let watchVideos = [];
+if (fs.existsSync(catalogPath)) {
+  fs.mkdirSync(watchDir, { recursive: true });
+  watchVideos = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  for (const v of watchVideos) {
+    const watchUrl = `${BASE_URL}/watch/${v.id}.html`;
+    const videoUrl = `${BASE_URL}${v.video_path}`;
+    const thumbUrl = `${BASE_URL}${v.thumb_path}`;
+    const pubDateIso = v.upload_date && v.upload_date.includes('T') ? v.upload_date : `${v.upload_date || '2026-12-01'}T12:00:00+00:00`;
+    const relatedPost = (v.used_in_posts && v.used_in_posts.length > 0) ? `/blog/${v.used_in_posts[0]}` : '/blog/';
+    const videoObj = {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: v.title,
+      description: v.description,
+      thumbnailUrl: [thumbUrl],
+      uploadDate: pubDateIso,
+      duration: v.duration_iso || `PT${v.duration_seconds || 35}S`,
+      contentUrl: videoUrl,
+      inLanguage: 'en-US',
+      isFamilyFriendly: true,
+      publisher: {
+        '@type': 'Organization',
+        name: 'Kid Speech AI',
+        logo: { '@type': 'ImageObject', url: `${BASE_URL}/mascot.png` }
+      },
+      potentialAction: { '@type': 'WatchAction', target: watchUrl }
+    };
+    if (v.youtube_short_id) {
+      videoObj.embedUrl = `https://www.youtube.com/embed/${v.youtube_short_id}`;
+    }
+    const ytBtn = v.youtube_short_id
+      ? `<a class="btn-sec" href="https://www.youtube.com/shorts/${v.youtube_short_id}" target="_blank" rel="noopener">▶️ YouTube Short</a>`
+      : '';
+    const watchHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>${escapeXml(v.title)} — Watch | Kid Speech AI</title>
+<meta name="description" content="${escapeXml(v.description)}"/>
+<link rel="canonical" href="${watchUrl}"/>
+<meta property="og:title" content="${escapeXml(v.title)}"/>
+<meta property="og:description" content="${escapeXml(v.description)}"/>
+<meta property="og:type" content="video.other"/>
+<meta property="og:url" content="${watchUrl}"/>
+<meta property="og:image" content="${thumbUrl}"/>
+<meta property="og:video" content="${videoUrl}"/>
+<meta property="og:video:type" content="video/mp4"/>
+<meta property="og:video:width" content="480"/>
+<meta property="og:video:height" content="854"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<script type="application/ld+json">
+${JSON.stringify(videoObj, null, 2)}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#0B0F1F;color:#F8FAFC;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+main{width:100%;max-width:460px;text-align:center}
+.video-stage{width:100%;max-width:380px;margin:0 auto 16px;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,0.65);border:2px solid rgba(129,140,248,0.4)}
+video{width:100%;height:auto;display:block;aspect-ratio:9/16;background:#000}
+h1{font-size:19px;line-height:1.3;margin-bottom:8px;color:#FFFFFF}
+p.desc{font-size:14px;line-height:1.5;color:#CBD5E1;margin-bottom:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn-main{background:linear-gradient(135deg,#22C55E,#16A34A);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;text-decoration:none}
+.btn-sec{background:rgba(255,255,255,0.1);color:#E2E8F0;border:1px solid rgba(255,255,255,0.2);font-weight:600;font-size:13px;padding:9px 14px;border-radius:999px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="video-stage">
+    <video controls playsinline preload="metadata" poster="${thumbUrl}" width="480" height="854">
+      <source src="${videoUrl}" type="video/mp4"/>
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+  <h1>${escapeXml(v.title)}</h1>
+  <p class="desc">${escapeXml(v.description)}</p>
+  <div class="actions">
+    <a class="btn-main" href="https://play.google.com/store/apps/details?id=com.kidspeechai.actionnarrator" target="_blank" rel="noopener">📲 Try 7 Days Free on Google Play</a>
+    <a class="btn-sec" href="${relatedPost}">📖 Read Full Parent Guide</a>
+    ${ytBtn}
+    <a class="btn-sec" href="/">🏠 Kid Speech AI</a>
+  </div>
+</main>
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(watchDir, `${v.id}.html`), watchHtml, 'utf8');
+  }
+  console.log(`✅ Generated ${watchVideos.length} dedicated pure Google Watch Pages in /watch/.`);
+}
+
+const sitemapPath = path.join(__dirname, 'sitemap.xml');
 const corePages = [
-  { loc: '/', changefreq: 'weekly', priority: '1.0', hasVideo: true },
+  { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/blog/', changefreq: 'daily', priority: '0.9' },
   { loc: '/privacy.html', changefreq: 'monthly', priority: '0.5' },
   { loc: '/terms.html', changefreq: 'monthly', priority: '0.5' }
@@ -201,42 +300,35 @@ const corePages = [
 const todayIso = new Date().toISOString().split('T')[0];
 let sitemapXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n';
 for (const page of corePages) {
-  sitemapXml += `  <url>\n    <loc>${BASE_URL}${page.loc}</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n`;
-  if (page.hasVideo) {
-    sitemapXml += `    <video:video>\n      <video:thumbnail_loc>${BASE_URL}/images/demo-poster.jpg</video:thumbnail_loc>\n      <video:title>Kid Speech AI: Play &amp; Learn — Turn Screen Time &amp; Playtime Into Real Words</video:title>\n      <video:description>Watch how Kid Speech AI helps toddlers and young learners build vocabulary with pop-up image and video flashcards, custom family cards, real-time AI camera object naming, action narration, and 3D AR exercise.</video:description>\n      <video:player_loc>https://www.youtube.com/embed/db_PPy6n7H8</video:player_loc>\n      <video:publication_date>2026-10-15T00:00:00+00:00</video:publication_date>\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>\n`;
-  }
-  sitemapXml += `  </url>\n`;
+  sitemapXml += `  <url>\n    <loc>${BASE_URL}${page.loc}</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>\n`;
 }
-let videoPagesCount = 1; // Homepage hero video
-for (const post of posts) {
-  sitemapXml += `  <url>\n    <loc>${BASE_URL}/blog/${post.filename}</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${post.video ? '0.9' : '0.8'}</priority>\n`;
-  if (post.video && post.video.thumbnailUrl && (post.video.contentUrl || post.video.embedUrl)) {
-    videoPagesCount++;
-    const pubDateIso = post.video.uploadDate && post.video.uploadDate.includes('T')
-      ? post.video.uploadDate
-      : `${post.date}T12:00:00+00:00`;
-    sitemapXml += `    <video:video>\n`;
-    sitemapXml += `      <video:thumbnail_loc>${escapeXml(post.video.thumbnailUrl)}</video:thumbnail_loc>\n`;
-    sitemapXml += `      <video:title>${escapeXml(post.video.title || post.title)}</video:title>\n`;
-    sitemapXml += `      <video:description>${escapeXml(post.video.description || post.description)}</video:description>\n`;
-    if (post.video.contentUrl) {
-      sitemapXml += `      <video:content_loc>${escapeXml(post.video.contentUrl)}</video:content_loc>\n`;
-    }
-    if (post.video.embedUrl) {
-      sitemapXml += `      <video:player_loc>${escapeXml(post.video.embedUrl)}</video:player_loc>\n`;
-    }
-    if (post.video.durationSeconds) {
-      sitemapXml += `      <video:duration>${post.video.durationSeconds}</video:duration>\n`;
-    }
-    sitemapXml += `      <video:publication_date>${escapeXml(pubDateIso)}</video:publication_date>\n`;
-    sitemapXml += `      <video:family_friendly>yes</video:family_friendly>\n`;
-    sitemapXml += `    </video:video>\n`;
+// Pure Dedicated Watch Pages ONLY carry <video:video> in sitemap.xml (prevents "Video isn't on a watch page"!)
+let videoPagesCount = 0;
+for (const v of watchVideos) {
+  videoPagesCount++;
+  const pubDateIso = v.upload_date && v.upload_date.includes('T') ? v.upload_date : `${v.upload_date || '2026-12-01'}T12:00:00+00:00`;
+  sitemapXml += `  <url>\n    <loc>${BASE_URL}/watch/${v.id}.html</loc>\n    <lastmod>${v.upload_date || todayIso}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n`;
+  sitemapXml += `    <video:video>\n`;
+  sitemapXml += `      <video:thumbnail_loc>${escapeXml(BASE_URL + v.thumb_path)}</video:thumbnail_loc>\n`;
+  sitemapXml += `      <video:title>${escapeXml(v.title)}</video:title>\n`;
+  sitemapXml += `      <video:description>${escapeXml(v.description)}</video:description>\n`;
+  sitemapXml += `      <video:content_loc>${escapeXml(BASE_URL + v.video_path)}</video:content_loc>\n`;
+  if (v.youtube_short_id) {
+    sitemapXml += `      <video:player_loc>https://www.youtube.com/embed/${escapeXml(v.youtube_short_id)}</video:player_loc>\n`;
   }
-  sitemapXml += `  </url>\n`;
+  if (v.duration_seconds) {
+    sitemapXml += `      <video:duration>${v.duration_seconds}</video:duration>\n`;
+  }
+  sitemapXml += `      <video:publication_date>${escapeXml(pubDateIso)}</video:publication_date>\n`;
+  sitemapXml += `      <video:family_friendly>yes</video:family_friendly>\n`;
+  sitemapXml += `    </video:video>\n  </url>\n`;
+}
+for (const post of posts) {
+  sitemapXml += `  <url>\n    <loc>${BASE_URL}/blog/${post.filename}</loc>\n    <lastmod>${post.date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${post.hasVideoCard ? '0.9' : '0.8'}</priority>\n  </url>\n`;
 }
 sitemapXml += '</urlset>\n';
 fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
-console.log(`✅ Generated sitemap.xml with ${corePages.length + posts.length} URLs + ${videoPagesCount} Google Video Watch-Page entries.`);
+console.log(`✅ Generated sitemap.xml with ${corePages.length + watchVideos.length + posts.length} URLs + ${videoPagesCount} pure /watch/ Google Video Watch-Page entries.`);
 
 // Generate rss.xml so Google Search Console rss.xml sitemap succeeds with all blog posts
 const rssPath = path.join(__dirname, 'rss.xml');

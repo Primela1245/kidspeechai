@@ -2,55 +2,127 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kidspeechai.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/images/demo-poster.jpg</video:thumbnail_loc>
-      <video:title>Kid Speech AI: Play &amp; Learn — Turn Screen Time &amp; Playtime Into Real Words</video:title>
-      <video:description>Watch how Kid Speech AI helps toddlers and young learners build vocabulary with pop-up image and video flashcards, custom family cards, real-time AI camera object naming, action narration, and 3D AR exercise.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/db_PPy6n7H8</video:player_loc>
-      <video:publication_date>2026-10-15T00:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/privacy.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/terms.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kidspeechai.com/blog/2026-12-03-toddler-sings-whole-songs-but-wont-ask-for-milk-functional-speech-video-guide.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://kidspeechai.com/watch/v6_01_no_meltdown_popup.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_09_sings_songs_wont_ask_for_milk.jpg</video:thumbnail_loc>
-      <video:title>Toddler Sings Whole Songs But Won&apos;t Ask for Milk? Functional Speech Pop-Up Hack</video:title>
-      <video:description>Many toddlers memorize ABCs and songs but struggle with everyday request words. Watch how First-Person POV daily action clips and pop-ups unlock functional real-life words.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_09_sings_songs_wont_ask_for_milk.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/8W8v9t3Pdns</video:player_loc>
-      <video:duration>35</video:duration>
-      <video:publication_date>2026-12-03T12:00:00+00:00</video:publication_date>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_01_no_meltdown_popup.jpg</video:thumbnail_loc>
+      <video:title>Stop Toddler Tablet Meltdowns! Turn Cartoons Into Speech Learning With Pop-Up Videos</video:title>
+      <video:description>Watch how Kid Speech AI pops short eye-level First-Person Toddler POV speech videos right over whatever YouTube cartoon or game your child is watching so they learn new words automatically with zero meltdowns.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_01_no_meltdown_popup.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/Uglbq-Dnnxs</video:player_loc>
+      <video:duration>48</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
   <url>
-    <loc>https://kidspeechai.com/blog/2026-12-03-toddler-only-points-and-grunts-instead-of-talking-pop-up-video-guide.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://kidspeechai.com/watch/v6_02_150_vs_free_popup.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_02_150_vs_free_popup.jpg</video:thumbnail_loc>
+      <video:title>$150/Hr Speech Therapy vs. Daily Pop-Up Toddler Speech Videos at Home</video:title>
+      <video:description>See how parents turn daily tablet time into nonstop eye-level toddler speech modeling with pop-up First-Person POV action videos, custom family photo cards, and 2-second live AI toy camera naming.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_02_150_vs_free_popup.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/DG0ERsOMEYw</video:player_loc>
+      <video:duration>41</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_03_18month_only_5_words.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_03_18month_only_5_words.jpg</video:thumbnail_loc>
+      <video:title>18-Month-Old Only Saying 5 Words? Watch This Pop-Up Speech Routine</video:title>
+      <video:description>If your 18-month-old only says 5 words and shuts down boring flashcard apps, see how eye-level pop-up toddler POV videos work right over their favorite shows.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_03_18month_only_5_words.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/KDup9SQrLUw</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_04_understands_everything_wont_talk.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_04_understands_everything_wont_talk.jpg</video:thumbnail_loc>
+      <video:title>Toddler Understands Everything But Won&apos;t Talk? Here&apos;s Why Pop-Up POV Works</video:title>
+      <video:description>When a toddler understands every single word you say yet refuses to speak aloud, eye-level First-Person POV toddler hand videos and automatic pop-up reminders bridge comprehension into real words.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_04_understands_everything_wont_talk.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/aSnNKrHs01U</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_05_stop_saying_say_it.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_05_stop_saying_say_it.jpg</video:thumbnail_loc>
+      <video:title>Stop Saying &apos;Say It!&apos; to Your Toddler — Try Zero-Pressure Pop-Up Speech Modeling</video:title>
+      <video:description>Pressuring a toddler with &apos;Say ball!&apos; often makes them freeze up. Watch how effortless pop-up eye-level speech clips model words naturally with zero pressure.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_05_stop_saying_say_it.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/wfMMRgd72vI</video:player_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_06_guilty_screen_time_fix.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_06_guilty_screen_time_fix.jpg</video:thumbnail_loc>
+      <video:title>End Guilty Screen Time! Turn Your Child&apos;s Tablet Into a Daily Speech Teacher</video:title>
+      <video:description>Need 15 minutes to cook dinner without guilt? Kid Speech AI pops a 10-second eye-level speech flashcard right over whatever cartoon or game is playing on the tablet.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_06_guilty_screen_time_fix.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/-cmEUTXPv8U</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_07_points_and_grunts.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <video:video>
@@ -60,9 +132,137 @@
       <video:content_loc>https://kidspeechai.com/videos/v6_07_points_and_grunts.mp4</video:content_loc>
       <video:player_loc>https://www.youtube.com/embed/EFMPVgWtMgI</video:player_loc>
       <video:duration>35</video:duration>
-      <video:publication_date>2026-12-03T12:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_08_speech_waitlist_6months.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_08_speech_waitlist_6months.jpg</video:thumbnail_loc>
+      <video:title>Stuck on a 6-Month Speech Therapy Waitlist? Start Daily Pop-Up Modeling Tonight</video:title>
+      <video:description>Don&apos;t sit helplessly waiting 6 months for an Early Intervention or clinic appointment! See how parents turn everyday tablet time and living room toys into daily speech modeling at home tonight.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_08_speech_waitlist_6months.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/MsZCSOa6kEM</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_09_sings_songs_wont_ask_for_milk.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_09_sings_songs_wont_ask_for_milk.jpg</video:thumbnail_loc>
+      <video:title>Toddler Sings Whole Songs But Won&apos;t Ask for Milk? Functional Speech Pop-Up Hack</video:title>
+      <video:description>Many toddlers memorize ABCs and songs but struggle with everyday request words. Watch how First-Person POV daily action clips and pop-ups unlock functional real-life words.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_09_sings_songs_wont_ask_for_milk.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/8W8v9t3Pdns</video:player_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_10_kids_hate_learning_apps.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_10_kids_hate_learning_apps.jpg</video:thumbnail_loc>
+      <video:title>Why Toddlers Close Learning Apps in 3 Seconds (And Why Pop-Up Overlays Work)</video:title>
+      <video:description>Kids immediately close boring educational apps to jump back into YouTube or games. Kid Speech AI pops learning videos right over whatever they are already watching.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_10_kids_hate_learning_apps.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/jTkdFYwzWP0</video:player_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_11_teach_mom_dad_names.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_11_teach_mom_dad_names.jpg</video:thumbnail_loc>
+      <video:title>Teach &apos;Mommy&apos;, &apos;Daddy&apos; &amp; Family Names Automatically While Kids Watch Cartoons</video:title>
+      <video:description>Upload real photos of Mom, Dad, Grandma, and the family dog into Kid Speech AI so familiar family faces pop up right over cartoons and speak their names aloud.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_11_teach_mom_dad_names.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/C3WJUEMcNy8</video:player_loc>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/watch/v6_12_any_toy_into_talking_teacher.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_12_any_toy_into_talking_teacher.jpg</video:thumbnail_loc>
+      <video:title>Turn Any Toy in Your House Into a Talking Speech Teacher in 2 Seconds!</video:title>
+      <video:description>Point Kid Speech AI&apos;s live camera at any real toy, snack, or household object for 2 seconds and hear it named clearly across 27 cheerful voices — plus pop-up tablet overlays.</video:description>
+      <video:content_loc>https://kidspeechai.com/videos/v6_12_any_toy_into_talking_teacher.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/AhNXq0p5NOA</video:player_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-04-why-toddlers-close-learning-apps-in-3-seconds-pop-up-speech-overlay-video-guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-04-turn-any-toy-into-a-talking-speech-teacher-in-2-seconds-live-ai-camera-video-guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-04-teach-mommy-daddy-and-family-names-while-kids-watch-cartoons-video-guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-04-do-made-up-words-and-singing-count-as-real-words-for-toddlers-slp-checklist.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-04-36-month-old-3-year-old-speech-checklist-how-many-words-and-clear-sentences.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-04-11-month-old-baby-speech-and-pre-words-checklist-babbling-pointing-and-first-words.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-toddler-sings-whole-songs-but-wont-ask-for-milk-functional-speech-video-guide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-03-toddler-only-points-and-grunts-instead-of-talking-pop-up-video-guide.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-03-self-talk-vs-parallel-talk-for-toddlers-20-daily-scripts-for-late-talkers.html</loc>
@@ -75,16 +275,6 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_06_guilty_screen_time_fix.jpg</video:thumbnail_loc>
-      <video:title>End Guilty Screen Time! Turn Your Child&apos;s Tablet Into a Daily Speech Teacher</video:title>
-      <video:description>Need 15 minutes to cook dinner without guilt? Kid Speech AI pops a 10-second eye-level speech flashcard right over whatever cartoon or game is playing on the tablet.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_06_guilty_screen_time_fix.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/-cmEUTXPv8U</video:player_loc>
-      <video:duration>37</video:duration>
-      <video:publication_date>2026-12-03T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-03-do-mama-dada-names-and-no-count-as-first-words-for-babies-and-toddlers-slp-checklist.html</loc>
@@ -103,32 +293,12 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_04_understands_everything_wont_talk.jpg</video:thumbnail_loc>
-      <video:title>Toddler Understands Everything But Won&apos;t Talk? Here&apos;s Why Pop-Up POV Works</video:title>
-      <video:description>When a toddler understands every single word you say yet refuses to speak aloud, eye-level First-Person POV toddler hand videos and automatic pop-up reminders bridge comprehension into real words.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_04_understands_everything_wont_talk.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/aSnNKrHs01U</video:player_loc>
-      <video:duration>37</video:duration>
-      <video:publication_date>2026-12-02T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-02-stop-saying-say-it-to-your-toddler-zero-pressure-pop-up-speech-video-guide.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_05_stop_saying_say_it.jpg</video:thumbnail_loc>
-      <video:title>Stop Saying &apos;Say It!&apos; to Your Toddler — Try Zero-Pressure Pop-Up Speech Modeling</video:title>
-      <video:description>Pressuring a toddler with &apos;Say ball!&apos; often makes them freeze up. Watch how effortless pop-up eye-level speech clips model words naturally with zero pressure.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_05_stop_saying_say_it.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/wfMMRgd72vI</video:player_loc>
-      <video:duration>38</video:duration>
-      <video:publication_date>2026-12-02T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-02-expectant-pause-speech-therapy-technique-5-second-rule-for-toddlers-and-late-talkers.html</loc>
@@ -153,64 +323,24 @@
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_03_18month_only_5_words.jpg</video:thumbnail_loc>
-      <video:title>18-Month-Old Only Saying 5 Words? Watch This Pop-Up Speech Routine</video:title>
-      <video:description>If your 18-month-old only says 5 words and shuts down boring flashcard apps, see how eye-level pop-up toddler POV videos work right over their favorite shows.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_03_18month_only_5_words.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/KDup9SQrLUw</video:player_loc>
-      <video:duration>37</video:duration>
-      <video:publication_date>2026-12-02T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-01-how-to-teach-toddler-help-more-open-and-all-done-in-7-days-4-anti-tantrum-power-words.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_02_150_vs_free_popup.jpg</video:thumbnail_loc>
-      <video:title>$150/Hr Speech Therapy vs. Daily Pop-Up Toddler Speech Videos at Home</video:title>
-      <video:description>See how parents turn daily tablet time into nonstop eye-level toddler speech modeling with pop-up First-Person POV action videos, custom family photo cards, and 2-second live AI toy camera naming.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_02_150_vs_free_popup.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/DG0ERsOMEYw</video:player_loc>
-      <video:duration>41</video:duration>
-      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-01-how-to-stop-toddler-tablet-meltdowns-and-turn-cartoons-into-speech-learning-pop-up-guide.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_01_no_meltdown_popup.jpg</video:thumbnail_loc>
-      <video:title>Stop Toddler Tablet Meltdowns! Turn Cartoons Into Speech Learning With Pop-Up Videos</video:title>
-      <video:description>Watch how Kid Speech AI pops short eye-level First-Person Toddler POV speech videos right over whatever YouTube cartoon or game your child is watching so they learn new words automatically with zero meltdowns.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_01_no_meltdown_popup.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/Uglbq-Dnnxs</video:player_loc>
-      <video:duration>48</video:duration>
-      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-01-does-my-toddler-need-speech-therapy-and-what-to-do-during-a-6-month-waitlist-parent-checklist.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://kidspeechai.com/videos/thumbs/v6_08_speech_waitlist_6months.jpg</video:thumbnail_loc>
-      <video:title>Stuck on a 6-Month Speech Therapy Waitlist? Start Daily Pop-Up Modeling Tonight</video:title>
-      <video:description>Don&apos;t sit helplessly waiting 6 months for an Early Intervention or clinic appointment! See how parents turn everyday tablet time and living room toys into daily speech modeling at home tonight.</video:description>
-      <video:content_loc>https://kidspeechai.com/videos/v6_08_speech_waitlist_6months.mp4</video:content_loc>
-      <video:player_loc>https://www.youtube.com/embed/MsZCSOa6kEM</video:player_loc>
-      <video:duration>37</video:duration>
-      <video:publication_date>2026-12-01T12:00:00+00:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-01-27-and-28-month-old-speech-checklist-how-many-words-and-3-word-sentence-builders.html</loc>
