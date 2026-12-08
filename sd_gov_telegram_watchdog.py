@@ -32,21 +32,17 @@ def get_deadlines(today: datetime.date):
             "daily_during_window": False,
         },
         {
+            # COMPLETED 2026-12-07: All 6 NIH SBIR PA-27-100 grants ($1,841,232) submitted & verified assembled in NIH eRA Commons
+            # Tracking #s: GRANT14834827 (T1), GRANT14834830 (T2), GRANT14834831 (T3), GRANT14834832 (T4), GRANT14834833 (T5), GRANT14834834 (T6)
             "id": "nih_sbir_dec6_window_open",
-            "title": "🚀 NIH SBIR $1,841,232 (6 Grants) 30-Day Submission Window (PA-27-100)",
+            "title": "✅ COMPLETED: NIH SBIR $1,841,232 (6 Grants) Submitted & Assembled in NIH eRA Commons (Dec 7, 2026)",
             "date": "2026-12-06",
             "end_date": "2027-01-05",
             "category": "FEDERAL GRANTS ($1.84M)",
-            "action_before": (
-                "⏳ EARLY HEADS-UP ONLY — DO NOT SUBMIT YET! Wait until Sunday, Dec 6, 2026 when the official "
-                "30-day window (Dec 6, 2026 – Jan 5, 2027) opens so NIH eRA Commons does not reject for early submission."
-            ),
-            "action": (
-                "🟢 THE 30-DAY WINDOW IS NOW OPEN (Dec 6, 2026 – Jan 5, 2027)! Open Grants.gov and "
-                "submit all 6 upgraded NIH SBIR Phase I grants ($1,841,232 total) from 3_NIH_SBIR_Federal_Grants."
-            ),
-            "alert_days_before": [0],
-            "daily_during_window": True,
+            "action_before": "Submitted 2026-12-07 (GRANT14834827, GRANT14834830-GRANT14834834).",
+            "action": "All 6 grants submitted & assembled in NIH eRA Commons with 0 errors on Dec 7, 2026.",
+            "alert_days_before": [],
+            "daily_during_window": False,
         },
         {
             "id": "ca_sellers_permit_cdtfa_annual_return",
