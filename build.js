@@ -224,9 +224,6 @@ if (fs.existsSync(catalogPath)) {
       },
       potentialAction: { '@type': 'WatchAction', target: watchUrl }
     };
-    if (v.youtube_short_id) {
-      videoObj.embedUrl = `https://www.youtube.com/embed/${v.youtube_short_id}`;
-    }
     const ytBtn = v.youtube_short_id
       ? `<a class="btn-sec" href="https://www.youtube.com/shorts/${v.youtube_short_id}" target="_blank" rel="noopener">▶️ YouTube Short</a>`
       : '';
@@ -313,9 +310,6 @@ for (const v of watchVideos) {
   sitemapXml += `      <video:title>${escapeXml(v.title)}</video:title>\n`;
   sitemapXml += `      <video:description>${escapeXml(v.description)}</video:description>\n`;
   sitemapXml += `      <video:content_loc>${escapeXml(BASE_URL + v.video_path)}</video:content_loc>\n`;
-  if (v.youtube_short_id) {
-    sitemapXml += `      <video:player_loc>https://www.youtube.com/embed/${escapeXml(v.youtube_short_id)}</video:player_loc>\n`;
-  }
   if (v.duration_seconds) {
     sitemapXml += `      <video:duration>${v.duration_seconds}</video:duration>\n`;
   }
