@@ -1407,6 +1407,7 @@
           <li><a href="#features">Object Naming & Action Narration</a></li>
           <li><a href="#features">3D AR Exercise Mode</a></li>
           <li><a href="/blog/">Parent Guides (Blog)</a></li>
+          <li><a href="/creators.html">Mom Creators &amp; Affiliates (50% Share)</a></li>
         </ul>
       </div>
       <div>
@@ -1426,5 +1427,36 @@
   </div>
 </footer>
 
+<script>
+  (function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var rawRef = params.get('ref') || params.get('creator') || '';
+      var clean = rawRef.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+      if (clean) {
+        try { localStorage.setItem('ksai_creator_ref', clean); } catch (e) {}
+      } else {
+        try { clean = localStorage.getItem('ksai_creator_ref') || ''; } catch (e) {}
+      }
+      if (!clean) return;
+      if (typeof gtag === 'function') {
+        gtag('event', 'creator_referral_visit', { creator_ref: clean });
+      }
+      var refParam = encodeURIComponent('utm_source=creator&utm_medium=referral&utm_campaign=' + clean);
+      var links = document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.kidspeechai.actionnarrator"]');
+      for (var i = 0; i < links.length; i++) {
+        var href = links[i].getAttribute('href');
+        if (href && href.indexOf('referrer=') === -1) {
+          links[i].setAttribute('href', href + '&referrer=' + refParam);
+        }
+        links[i].addEventListener('click', function() {
+          if (typeof gtag === 'function') {
+            gtag('event', 'creator_play_store_click', { creator_ref: clean });
+          }
+        });
+      }
+    } catch (err) {}
+  })();
+</script>
 </body>
 </html>

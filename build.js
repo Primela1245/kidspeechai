@@ -290,6 +290,7 @@ const sitemapPath = path.join(__dirname, 'sitemap.xml');
 const corePages = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/blog/', changefreq: 'daily', priority: '0.9' },
+  { loc: '/creators.html', changefreq: 'monthly', priority: '0.8' },
   { loc: '/privacy.html', changefreq: 'monthly', priority: '0.5' },
   { loc: '/terms.html', changefreq: 'monthly', priority: '0.5' }
 ];
