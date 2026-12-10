@@ -133,6 +133,14 @@ ${cardsHtml}
   </div>
 </section>\n\n`;
 
+  // Auto-enforce Click-to-Play Poster Facade on /blog/ posts so Googlebot NEVER flags "Video isn't on a watch page"
+  // (Canonical pure <video> + VideoObject + og:video live exclusively on our 14 /watch/*.html Watch Pages!)
+  html = html.replace(/<meta\s+property="og:video[^"]*"[^>]*\/>\s*\r?\n?/gi, '');
+  html = html.replace(
+    /<video\b[^>]*poster="https:\/\/kidspeechai\.com\/videos\/thumbs\/([a-zA-Z0-9_-]+)\.jpg"[^>]*>[\s\S]*?<\/video>/gi,
+    (_, vid) => `<button type="button" class="ksai-play-facade" data-vid="${vid}" aria-label="Play Kid Speech AI video demo" onclick="(function(b){var id=b.getAttribute('data-vid');var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.poster='https://kidspeechai.com/videos/thumbs/'+id+'.jpg';v.width=480;v.height=854;v.style.cssText='width:100%;height:auto;display:block;aspect-ratio:9/16;background:#000';var s=document.createElement('source');s.src='https://kidspeechai.com/videos/'+id+'.mp4';s.type='video/mp4';v.appendChild(s);b.parentNode.replaceChild(v,b);v.play().catch(function(){});})(this)" style="position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:9/16;overflow:hidden">\n        <img src="https://kidspeechai.com/videos/thumbs/${vid}.jpg" alt="Watch Kid Speech AI Video Demo" width="480" height="854" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.86)"/>\n        <span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,rgba(15,23,42,0.10) 0%,rgba(15,23,42,0.45) 100%)">\n          <span style="width:76px;height:76px;border-radius:999px;background:rgba(253,224,71,0.95);color:#1E243B;display:flex;align-items:center;justify-content:center;font-size:32px;padding-left:5px;box-shadow:0 12px 30px rgba(0,0,0,0.45)">&#9654;</span>\n          <span style="background:rgba(15,23,42,0.82);color:#FFFFFF;font-family:Fredoka,sans-serif;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.3)">Tap to Play Video (Sound On)</span>\n        </span>\n      </button>`
+  );
+
   // Remove any previous related-parent-guides section before re-inserting
   html = html.replace(/<section id="related-parent-guides"[\s\S]*?<\/section>\s*/g, '');
 
