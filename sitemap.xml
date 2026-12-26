@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://kidspeechai.com/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/creators.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/privacy.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/terms.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -239,6 +239,42 @@
       <video:publication_date>2026-12-05T12:00:00+00:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-26-when-do-toddlers-use-conjunctions-and-but-and-because-building-complex-sentences-slp-chart.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-26-when-do-toddlers-start-using-articles-a-and-the-and-helper-verbs-is-and-are-slp-grammar-chart.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-26-does-aac-or-a-picture-core-board-stop-a-toddler-from-talking-2026-slp-myth-buster-video-guide.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-26-delayed-echolalia-and-movie-scripting-in-toddlers-what-it-means-and-how-to-respond-slp-video-guide.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-26-3-and-a-half-year-old-42-month-speech-and-language-checklist-milestones-clarity-and-red-flags.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidspeechai.com/blog/2026-12-26-2027-toddler-speech-routine-chart-5-easy-10-minute-daily-habits-for-late-talkers-video-guide.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kidspeechai.com/blog/2026-12-25-when-do-toddlers-use-negation-words-no-not-dont-and-cant-2-to-4-year-old-grammar-chart.html</loc>
