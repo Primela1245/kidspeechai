@@ -46,14 +46,14 @@ def get_deadlines(today: datetime.date):
         },
         {
             "id": "ca_sellers_permit_cdtfa_annual_return",
-            "title": "🛒 CA Seller's Permit to Sell Goods / CDTFA Annual Return (Account #: 245-279968)",
-            "date": annual_date(1, 31),
-            "end_date": annual_date(1, 31),
+            "title": "🛒 CA Seller's Permit / CDTFA Fiscal Annual Return (Account #: 245-279968 | Period Ends Jun 30)",
+            "date": annual_date(7, 31),
+            "end_date": annual_date(7, 31),
             "category": "CA SELLER'S PERMIT (CDTFA)",
             "action": (
-                "Log into https://onlineservices.cdtfa.ca.gov under CDTFA Account #245-279968 (SD Government Solutions LLC) "
-                "and file your annual Sales and Use Tax return (even if $0 taxable goods sold) so your California Seller's Permit "
-                "to sell goods is NEVER closed or revoked!"
+                "Log into https://onlineservices.cdtfa.ca.gov (Username: sdgovsolutions | Customer ID: 158-533840 | Account #245-279968) "
+                "between July 1 and July 31 to file your Fiscal Annual Sales and Use Tax return (Period Ending June 30 — even if $0 taxable goods sold) "
+                "so your California Seller's Permit stays 100% current!"
             ),
             "alert_days_before": [30, 14, 7, 3, 2, 1, 0],
             "daily_during_window": False,
